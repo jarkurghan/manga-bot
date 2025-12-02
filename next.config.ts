@@ -1,7 +1,17 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-	/* config options here */
+    /* config options here */
+
+    async redirects() {
+        return [
+            {
+                source: "/:path*.php",
+                destination: "/",
+                permanent: true,
+            },
+        ];
+    },
 };
 
 export default nextConfig;
